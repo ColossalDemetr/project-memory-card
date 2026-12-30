@@ -26,7 +26,7 @@ async function fetchData(pokeName) {
     };
 };
 
-export default function CardGrid() {
+export default function CardGrid({ onCardClick }) {
     const [links, setLinks] = useState([]);
 
     useEffect(() => {
@@ -42,6 +42,7 @@ export default function CardGrid() {
                 key={pokemon.id}
                 title={pokemon.name}
                 src={links[index]}
+                onCardClick={() => onCardClick(pokemon.id)}
             />
         )
     );
