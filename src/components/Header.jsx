@@ -1,5 +1,8 @@
-export default function Header() {
+export default function Header({ score }) {
     return (
-        <h1>PokeMon chase! 🗣️</h1>
-    )
+        <>
+            <h1>PokeMon chase! 🗣️</h1>
+            <p>{score}</p>
+        </>
+    );
 };
