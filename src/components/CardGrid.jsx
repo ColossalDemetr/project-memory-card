@@ -4,15 +4,15 @@ import { useEffect, useState } from "react";
 const cardsAvailable = [
     {
         id: 0,
-        name: 'Musharna'
+        name: 'Musharna',
     },
     {
         id: 1,
-        name: 'Pidove'
+        name: 'Pidove',
     },
     {
         id: 2,
-        name: 'Roggenrola'
+        name: 'Roggenrola',
     }
 ];
 
@@ -27,21 +27,27 @@ async function fetchData(pokeName) {
 };
 
 export default function CardGrid({ onCardClick }) {
-    const [links, setLinks] = useState([]);
+    const [cards, setCards] = useState([]);
 
     useEffect(() => {
         Promise.all(
             cardsAvailable.map(pokemoncell  =>
-                fetchData(pokemoncell.name.toLowerCase()))).then(answer => setLinks(answer))
+                fetchData(pokemoncell.name.toLowerCase()))).then(answer => {
+                    
+                    const addedImages = cardsAvailable.map((pokemon, index) => ({
+                        ...pokemon, image: answer[index]
+                    }));
+                    setCards(addedImages);
+                });
     }, []);
   
 
     return (        
-        cardsAvailable.map((pokemon, index) => 
+        cards.map((pokemon) => 
             <Card 
                 key={pokemon.id}
                 title={pokemon.name}
-                src={links[index]}
+                src={pokemon.image}
                 onCardClick={() => onCardClick(pokemon.id)}
             />
         )
