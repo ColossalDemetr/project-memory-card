@@ -31,7 +31,7 @@ export default function App() {
         score={pressedIds.length}
         bestScore={bestScore}
       />
-      <CardGrid 
+      <CardGrid
         onCardClick={handleId}
       />
     </>

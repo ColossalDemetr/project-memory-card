@@ -46,7 +46,7 @@ export default function CardGrid({ onCardClick }) {
                     const addedImages = cardsAvailable.map((pokemon, index) => ({
                         ...pokemon, image: answer[index]
                     }));
-                    setCards(addedImages);
+                    setCards(arrRandomizer(addedImages));
                 });
     }, []);
   
