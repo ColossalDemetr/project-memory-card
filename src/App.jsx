@@ -6,11 +6,18 @@ import { useState } from 'react'
 
 export default function App() { 
   const [pressedIds, setPressedIds] = useState([]);
+  const [bestScore, setBestScore] = useState(0);
 
   function handleId(pokeId) {
   
     if(pressedIds.includes(pokeId)) {
-      setPressedIds([]);
+      if(bestScore < pressedIds.length) {
+        setBestScore(pressedIds.length)
+        setPressedIds([]);
+      } else {
+        setPressedIds([]);        
+      }
+
     } else {
       setPressedIds([...pressedIds, pokeId])
     }
@@ -22,6 +29,7 @@ export default function App() {
     <>
       <Header 
         score={pressedIds.length}
+        bestScore={bestScore}
       />
       <CardGrid 
         onCardClick={handleId}
