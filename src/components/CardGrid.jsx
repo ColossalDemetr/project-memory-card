@@ -26,6 +26,15 @@ async function fetchData(pokeName) {
     };
 };
 
+function arrRandomizer(arr) {
+    const copy = [...arr];
+    const result = copy.sort(() => Math.random() - 0.5);
+
+    return result;
+};
+
+
+
 export default function CardGrid({ onCardClick }) {
     const [cards, setCards] = useState([]);
 
@@ -48,7 +57,10 @@ export default function CardGrid({ onCardClick }) {
                 key={pokemon.id}
                 title={pokemon.name}
                 src={pokemon.image}
-                onCardClick={() => onCardClick(pokemon.id)}
+                onCardClick={() => {
+                    onCardClick(pokemon.id);
+                    setCards(arrRandomizer(cards))
+                }}
             />
         )
     );
