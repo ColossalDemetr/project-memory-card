@@ -1,9 +1,15 @@
 export default function Header({ score, bestScore }) {
     return (
-        <>
-            <h1>PokeMon chase! 🗣️</h1>
-            <p>Current score: {score}</p>
-            <p>Best score: {bestScore}</p>
-        </>
+        <header className="header">
+            <div className="h1">
+                <h1>Pokemon! Memory Card Game ⭐</h1>
+            </div>
+            <div className="scoreWrapper">
+                <p>Current score: {score}</p>
+                <p>Best score: {bestScore}</p>
+            </div>
+
+
+        </header>
     );
 };

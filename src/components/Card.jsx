@@ -4,6 +4,7 @@ export default function Card(props) {
         <article 
             className="card"
             onClick={props.onCardClick}
+            
         >
            <img
                 src={props.src}

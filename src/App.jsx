@@ -31,9 +31,12 @@ export default function App() {
         score={pressedIds.length}
         bestScore={bestScore}
       />
-      <CardGrid
-        onCardClick={handleId}
-      />
+      <div className="cards">
+        <CardGrid
+          onCardClick={handleId}
+        />
+      </div>
+
     </>
 
   );
