@@ -5,8 +5,8 @@ export default function Header({ score, bestScore }) {
                 <h1>Pokemon! Memory Card Game ⭐</h1>
             </div>
             <div className="scoreWrapper">
-                <p>Current score: {score}</p>
-                <p>Best score: {bestScore}</p>
+                <p className="score scoreCurrent">Current score: {score}</p>
+                <p className="score scoreBest">Best score: {bestScore}</p>
             </div>
 
 

@@ -13,6 +13,38 @@ const cardsAvailable = [
     {
         id: 2,
         name: 'Roggenrola',
+    },
+    {
+        id: 3,
+        name: 'Tranquill',
+    },
+    {
+        id: 4,
+        name: 'Herdier',
+    },
+    {
+        id: 5,
+        name: 'Lillipup',
+    },
+    {
+        id: 6,
+        name: 'Watchog',
+    },
+    {
+        id: 7,
+        name: 'Patrat',
+    },
+    {
+        id: 8,
+        name: 'Samurott',
+    },
+    {
+        id: 9,
+        name: 'Dewott',
+    },
+    {
+        id: 10,
+        name: 'Oshawott',
     }
 ];
 
@@ -20,7 +52,7 @@ async function fetchData(pokeName) {
     try {
         const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokeName}`)
         const data = await response.json();
-        return data.sprites.other.home.front_shiny
+        return data.sprites.other.dream_world.front_default;
     } catch (error) {
         console.log(error);
     };
