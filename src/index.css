@@ -1,3 +1,7 @@
+:root {
+  --font-color: rgb(221, 133, 19);
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -20,6 +24,10 @@ body::before {
 
   background: url(https://images.unsplash.com/photo-1612404459571-ccef4b6588e7?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
   background-size: cover;
+}
+
+body:has(.gameOver)::before {
+  filter: blur(15px) brightness(0.5);
 }
 
 a {
@@ -56,7 +64,7 @@ a {
 
 .h1 h1 {
   font-size: 2.5rem;
-  color: rgb(221, 133, 19);
+  color: var(--font-color)
 }
 
 .card {
@@ -87,4 +95,41 @@ a {
 .card img {
   width: 300px;
   height: 250px;
+}
+
+.gameOver {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5rem;
+
+}
+
+.gameOver h1 {
+  color: var(--font-color);
+}
+
+#gameOver-btn {
+  cursor: pointer;
+
+  padding: 2rem;
+  font-size: 2rem;
+  border-radius: 5rem;
+  border: none;
+  color: white;
+
+  background:rgba(102, 61, 29, 0.2); 
+  backdrop-filter: blur(50px);
+
+  transition: transform 700ms linear(0, 0.998 30.2%, 0.831 35.8%, 0.778 40.6%, 0.999 52.2%, 0.906 59%, 1 67.4%, 0.96 72.8%, 1 79.8%, 1);
+}
+
+#gameOver-btn:hover{
+  transform: rotate(4deg);
 }
